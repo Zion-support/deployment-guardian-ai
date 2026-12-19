@@ -19,3 +19,7 @@ Part of the **Zion Tech Group Autonomous Reliability Suite**:
 Related apps: [Zion AI Incident Runbook](https://github.com/Zion-support/zion-ai-incident-runbook) · [API Health Probe](https://github.com/Zion-support/api-health-probe) · [Metric Anomaly Alerter](https://github.com/Zion-support/metric-anomaly-alerter) · [AI Infrastructure Monitor](https://github.com/Zion-support/ai-infrastructure-monitor)
 
 **Network hub:** [zion-app-network](https://github.com/Zion-support/zion-app-network) · **Live directory:** https://zion-support.github.io/zion-network/ · **Homepage:** https://ziontechgroup.com
+
+## Fictional staged rollout example
+
+The native EN, PT-BR, ES, FR and DE scenario separates a good observation so far from missing evidence and human approval. It neither monitors nor changes any service. The original English product overview and existing targets remain separately available. Regenerate with `node scripts/build.mjs`; verify via `node scripts/build.mjs --check`.
