@@ -1,0 +1,1 @@
+<p>Progressive delivery guardrails with canary analysis.</p><section><h2>About</h2><p>Automated canary metric analysis, SLO-based promotion gates and instant auto-rollback for safe deployments.</p></section>

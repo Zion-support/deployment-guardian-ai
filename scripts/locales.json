@@ -1,0 +1,112 @@
+{
+  "en": {
+    "language": "English",
+    "route": "",
+    "directory": "en",
+    "copy": [
+      "Deployment Guardian",
+      "Fictional staged-rollout checklist",
+      "This read-only example helps review release evidence. It does not monitor a service, promote a release, or roll anything back.",
+      "Fictional example: incomplete observation is not approval",
+      "The small first rollout group shows no threshold breach, but only half of the agreed observation window has been recorded. Keep expansion pending. A missing observation is not a passing result.",
+      "Record the observed result separately from the time or evidence still missing.",
+      "Ask the named release owner to complete the agreed observation and confirm that it covers the intended rollout group.",
+      "Require the release owner to record a decision against the agreed criteria before any expansion or rollback.",
+      "Review operations evidence",
+      "Back to the app directory",
+      "Languages",
+      "Explore the Zion App Network",
+      "Original product overview (English)",
+      "Related resources",
+      "Zion Tech Group website"
+    ]
+  },
+  "pt-BR": {
+    "language": "Português (Brasil)",
+    "route": "pt-br",
+    "directory": "pt",
+    "copy": [
+      "Revisão de implantação gradual",
+      "Checklist fictício de implantação gradual",
+      "Este exemplo de consulta ajuda a revisar evidências de uma implantação. Não monitora serviços, amplia implantações nem reverte alterações.",
+      "Exemplo fictício: observação incompleta não é aprovação",
+      "O primeiro grupo da implantação não registrou violação do limite, mas só metade do período de observação combinado foi documentada. Mantenha a expansão pendente. A falta de observação não equivale a um resultado aprovado.",
+      "Registre o resultado observado separadamente do tempo ou da evidência que ainda falta.",
+      "Peça à pessoa responsável pela implantação que conclua a observação combinada e confirme que ela abrange o grupo previsto.",
+      "Exija que a pessoa responsável registre a decisão segundo os critérios acordados antes de qualquer expansão ou reversão.",
+      "Revisar as evidências operacionais",
+      "Voltar ao diretório de apps",
+      "Idiomas",
+      "Explorar a Rede de Apps Zion",
+      "Apresentação original do produto (em inglês)",
+      "Recursos relacionados",
+      "Site da Zion Tech Group"
+    ]
+  },
+  "es": {
+    "language": "Español",
+    "route": "es",
+    "directory": "es",
+    "copy": [
+      "Revisión del despliegue gradual",
+      "Lista ficticia para un despliegue gradual",
+      "Este ejemplo de consulta ayuda a revisar las evidencias de un despliegue. No supervisa un servicio, amplía el despliegue ni revierte cambios.",
+      "Ejemplo ficticio: una observación incompleta no es una aprobación",
+      "El primer grupo pequeño no rebasó ningún umbral, pero solo se documentó la mitad del periodo de observación acordado. Deja pendiente la ampliación. La falta de observación no equivale a un resultado aprobado.",
+      "Registra el resultado observado por separado del tiempo o las evidencias que todavía faltan.",
+      "Pide a la persona responsable del despliegue que complete la observación y compruebe que abarca el grupo previsto.",
+      "Pide a la persona responsable que registre su decisión según los criterios acordados antes de ampliar o revertir el despliegue.",
+      "Revisar las evidencias operativas",
+      "Volver al directorio de apps",
+      "Idiomas",
+      "Explorar la red de apps Zion",
+      "Presentación original del producto (en inglés)",
+      "Recursos relacionados",
+      "Sitio web de Zion Tech Group"
+    ]
+  },
+  "fr": {
+    "language": "Français",
+    "route": "fr",
+    "directory": "fr",
+    "copy": [
+      "Revue d’un déploiement progressif",
+      "Liste de contrôle fictive pour un déploiement progressif",
+      "Cet exemple consultatif aide à vérifier les preuves d’un déploiement. Il ne surveille aucun service, n’élargit aucun déploiement et n’annule aucune modification.",
+      "Exemple fictif : une observation incomplète ne vaut pas approbation",
+      "Le premier petit groupe n’a franchi aucun seuil, mais seule la moitié de la période d’observation convenue a été documentée. Laissez l’extension en attente. Une observation manquante ne vaut pas un résultat favorable.",
+      "Consignez le résultat observé séparément du temps ou des preuves qui manquent encore.",
+      "Demandez à la personne responsable du déploiement de terminer l’observation convenue et de confirmer qu’elle couvre le groupe prévu.",
+      "Avant toute extension ou annulation, demandez à la personne responsable de consigner sa décision selon les critères convenus.",
+      "Vérifier les preuves opérationnelles",
+      "Revenir à l’annuaire d’applications",
+      "Langues",
+      "Explorer le réseau d’applications Zion",
+      "Présentation d’origine du produit (en anglais)",
+      "Ressources associées",
+      "Site de Zion Tech Group"
+    ]
+  },
+  "de": {
+    "language": "Deutsch",
+    "route": "de",
+    "directory": "de",
+    "copy": [
+      "Prüfung einer schrittweisen Einführung",
+      "Fiktive Checkliste für eine schrittweise Einführung",
+      "Dieses Beispiel zur Ansicht hilft, Nachweise für eine Einführung zu prüfen. Es überwacht keinen Dienst, erweitert keine Einführung und macht keine Änderungen rückgängig.",
+      "Fiktives Beispiel: Eine unvollständige Beobachtung ist keine Freigabe",
+      "In der ersten kleinen Gruppe wurde kein Grenzwert überschritten, aber nur die Hälfte des vereinbarten Beobachtungszeitraums wurde dokumentiert. Lassen Sie die Ausweitung offen. Fehlende Beobachtung ist kein bestandenes Ergebnis.",
+      "Halten Sie das beobachtete Ergebnis getrennt von der noch fehlenden Zeit oder den fehlenden Nachweisen fest.",
+      "Bitten Sie die zuständige Person, die vereinbarte Beobachtung abzuschließen und zu bestätigen, dass sie die vorgesehene Gruppe abdeckt.",
+      "Vor jeder Ausweitung oder Rücknahme muss die zuständige Person die Entscheidung anhand der vereinbarten Kriterien dokumentieren.",
+      "Betriebliche Nachweise prüfen",
+      "Zurück zum App-Verzeichnis",
+      "Sprachen",
+      "Zion-App-Netzwerk erkunden",
+      "Ursprüngliche Produktübersicht (auf Englisch)",
+      "Verwandte Ressourcen",
+      "Website der Zion Tech Group"
+    ]
+  }
+}
