@@ -15,6 +15,7 @@ async function check(files, chromium, launchOptions = {}) {
       const page = await browser.newPage({viewport:{width,height:768}});
       const guide = origin + '/zion-app-network/app-network-operations-evidence-checklist-2026' + (suffix && '-' + suffix) + '.html#before-work';
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
+      const networkCta = lang === 'en' ? origin + '/zion-app-network/' : directory;
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
         if (u.origin !== origin) return route.abort();
@@ -22,7 +23,7 @@ async function check(files, chromium, launchOptions = {}) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
           if (files[name]) return route.fulfill({contentType:'text/html; charset=utf-8',body:files[name]});
         }
-        if (u.href === guide.split('#')[0] || u.href === directory) {
+        if (u.href === guide.split('#')[0] || u.href === directory || u.href === networkCta) {
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="before-work">Reference fixture</h1></main></html>'});
         }
         return route.abort();
@@ -42,7 +43,8 @@ async function check(files, chromium, launchOptions = {}) {
       assert.deepEqual(await page.locator('#rollout-example ~ ol > li').allTextContents(),locale.copy.slice(5,8));
       assert.equal(await page.locator('.overview details').getAttribute('open')!==null,lang==='en');
       assert.equal(await page.locator('.overview details > div').getAttribute('lang'),'en');
-      assert.equal(await page.locator('#network-cta').getAttribute('href'),origin+'/zion-app-network/');
+      assert.equal(await page.locator('#network-cta').getAttribute('href'),networkCta);
+      assert.equal(await page.locator('#network-cta').getAttribute('hreflang'),lang === 'en' ? null : lang);
       assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('hreflang'),lang);
       for (const [l,s] of entries) {
         assert.equal(await page.locator('nav a[hreflang="'+l+'"]').evaluate(e=>e.href),href(s));
@@ -66,6 +68,17 @@ async function check(files, chromium, launchOptions = {}) {
       await page.waitForURL(href(nextSuffix));
       assert.equal(await page.locator('html').getAttribute('lang'),nextLang);
       console.log(lang+' '+width+'px: keyboard, language and links OK');
+      await page.goto(href(suffix));
+      for (const [choice] of entries) {
+        await page.keyboard.press('Tab');
+        assert.equal(await page.locator(':focus').getAttribute('hreflang'),choice);
+      }
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'network-cta');
+      await Promise.all([page.waitForURL(networkCta),page.keyboard.press('Enter')]);
+      await page.getByRole('heading',{name:'Reference fixture'}).waitFor();
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      console.log(lang+' '+width+'px: native hero link keyboard destination OK');
       await page.close();
     }
   } finally {
