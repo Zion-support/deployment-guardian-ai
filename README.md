@@ -1,12 +1,18 @@
 # Deployment Guardian AI
 
-AI deployment gatekeeper that scores every release before it ships — blocking risky deploys and green-lighting safe ones.
+A static fictional staged-rollout checklist for human review of release evidence.
 
-## Features
-- Pre-deploy risk scoring (change size, blast radius, history)
-- Automated canary & rollout policy recommendations
-- Integrates with CI/CD to gate promotions
-- Incident correlation: learns from past failed deploys
+## What the example provides
+
+In the fictional example, the first rollout group shows no observed threshold breach, but only half of the agreed observation window is recorded. Expansion stays pending; the release owner must complete the observation, verify its scope, and record a decision against the agreed criteria.
+
+This is read-only planning material. It does not monitor a service, score releases, integrate with CI/CD, automate canary analysis, approve or promote a release, execute rollback, or learn from actual incidents.
+
+## Native online Discovery
+
+The separate free online Discovery can help plan an evidence-review workflow. No data, approval or deployment action transfers from the static example.
+
+[English](https://ziontechgroup.com/en/discovery/#dq) · [Português (Brasil)](https://ziontechgroup.com/pt/discovery/#dq) · [Español](https://ziontechgroup.com/es/discovery/#dq) · [Français](https://ziontechgroup.com/fr/discovery/#dq) · [Deutsch](https://ziontechgroup.com/de/discovery/#dq)
 
 ## 🔗 Zion App Network
 Part of the **Zion Tech Group Autonomous Reliability Suite**:
@@ -22,4 +28,4 @@ Related apps: [Zion AI Incident Runbook](https://github.com/Zion-support/zion-ai
 
 ## Fictional staged rollout example
 
-The native EN, PT-BR, ES, FR and DE scenario separates a good observation so far from missing evidence and human approval. It neither monitors nor changes any service. The original English product overview and existing targets remain separately available. Regenerate with `node scripts/build.mjs`; verify via `node scripts/build.mjs --check`.
+The native EN, PT-BR, ES, FR and DE scenario separates a good observation so far from missing evidence and human approval. It neither monitors nor changes any service. The English overview remains separately available with factual scope, and all existing targets are preserved. Regenerate with `node scripts/build.mjs`; verify via `node scripts/build.mjs --check`.
