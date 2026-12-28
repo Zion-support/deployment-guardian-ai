@@ -5,6 +5,9 @@ const copy=require('../scripts/locales.json');
 async function check(files, chromium, launchOptions = {}) {
   const assert = require('node:assert/strict');
   const origin = 'https://ziontechgroup.com';
+  const readme=fs.readFileSync(path.join(__dirname,'..','README.md'),'utf8');
+  assert.doesNotMatch(readme,/AI deployment gatekeeper|Pre-deploy risk scoring|Integrates with CI\/CD to gate promotions/);
+  assert.match(readme,/does not monitor a service, score releases, integrate with CI\/CD/);
   const prefix = '/deployment-guardian-ai/';
   const entries = [['en','','en'],['pt-BR','pt-br','pt'],['es','es','es'],['fr','fr','fr'],['de','de','de']];
   const filename = suffix => suffix ? 'index-' + suffix + '.html' : 'index.html';
@@ -16,12 +19,19 @@ async function check(files, chromium, launchOptions = {}) {
       const guide = origin + '/zion-app-network/app-network-operations-evidence-checklist-2026' + (suffix && '-' + suffix) + '.html#before-work';
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
       const networkCta = lang === 'en' ? origin + '/zion-app-network/' : directory;
+      const discovery=origin+'/'+dir+'/discovery/#dq';
+      assert.ok(readme.includes(discovery));
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
         if (u.origin !== origin) return route.abort();
         if (u.pathname.startsWith(prefix)) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
           if (files[name]) return route.fulfill({contentType:'text/html; charset=utf-8',body:files[name]});
+        }
+        if (u.href === discovery.split('#')[0]) {
+          assert.equal(route.request().method(),'GET');
+          assert.equal(route.request().postData(),null);
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="dq">Discovery fixture</h1></main></html>'});
         }
         if (u.href === guide.split('#')[0] || u.href === directory || u.href === networkCta) {
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="before-work">Reference fixture</h1></main></html>'});
@@ -43,6 +53,15 @@ async function check(files, chromium, launchOptions = {}) {
       assert.deepEqual(await page.locator('#rollout-example ~ ol > li').allTextContents(),locale.copy.slice(5,8));
       assert.equal(await page.locator('.overview details').getAttribute('open')!==null,lang==='en');
       assert.equal(await page.locator('.overview details > div').getAttribute('lang'),'en');
+      const overviewCopy=await page.locator('.overview details > div').textContent();
+      assert.match(overviewCopy,/does not monitor services, score releases, connect to CI\/CD/);
+      assert.doesNotMatch(overviewCopy,/instant auto-rollback for safe deployments/);
+      const link=page.locator('#free-discovery');
+      assert.equal(await link.getAttribute('href'),discovery);
+      assert.equal(await link.getAttribute('lang'),lang);
+      assert.equal(await link.getAttribute('hreflang'),lang);
+      assert.equal(await link.innerText(),locale.discoveryLink);
+      assert.equal(await page.locator('#discovery-handoff').innerText(),locale.discoveryLink+'. '+locale.discoveryNote);
       assert.equal(await page.locator('#network-cta').getAttribute('href'),networkCta);
       assert.equal(await page.locator('#network-cta').getAttribute('hreflang'),lang === 'en' ? null : lang);
       assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('hreflang'),lang);
@@ -79,6 +98,22 @@ async function check(files, chromium, launchOptions = {}) {
       await page.getByRole('heading',{name:'Reference fixture'}).waitFor();
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
       console.log(lang+' '+width+'px: native hero link keyboard destination OK');
+      // New CTA follows the two unchanged original evidence/directory anchors.
+      await page.goto(href(suffix)+'#rollout-example');
+      await page.waitForFunction(() => document.activeElement?.id === 'rollout-example', undefined, {timeout:5000});
+      for (const id of ['field-evidence','directory-return','free-discovery']) {
+        await page.keyboard.press('Tab');
+        assert.equal(await page.locator(':focus').getAttribute('id'),id);
+      }
+      await Promise.all([page.waitForURL(discovery),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('#dq').count(),1);
+      await page.goBack();
+      assert.equal(page.url(),href(suffix)+'#rollout-example');
+      assert.deepEqual(await page.locator('#rollout-example ~ ol > li').allTextContents(),locale.copy.slice(5,8));
+      assert.equal(await page.locator('form, input, select, textarea, button, script, iframe').count(),0);
+      assert.equal(await page.locator('.overview details').getAttribute('open')!==null,lang==='en');
+      console.log(lang+' '+width+'px: native Discovery GET-only keyboard roundtrip, original fictional evidence checklist and no controls preserved');
       await page.close();
     }
   } finally {

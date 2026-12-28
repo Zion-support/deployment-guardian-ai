@@ -19,7 +19,9 @@
       "Original product overview (English)",
       "Related resources",
       "Zion Tech Group website"
-    ]
+    ],
+    "discoveryLink": "Start free online AI & IT Discovery",
+    "discoveryNote": "Plan a separate evidence-review workflow. This example sends no data, approves no release and performs no deployment or rollback."
   },
   "pt-BR": {
     "language": "Português (Brasil)",
@@ -41,7 +43,9 @@
       "Apresentação original do produto (em inglês)",
       "Recursos relacionados",
       "Site da Zion Tech Group"
-    ]
+    ],
+    "discoveryLink": "Iniciar Discovery online e gratuito de IA e TI",
+    "discoveryNote": "Planeje um fluxo separado de revisão de evidências. Este exemplo não envia dados, não aprova uma implantação e não executa implantação nem reversão."
   },
   "es": {
     "language": "Español",
@@ -63,7 +67,9 @@
       "Presentación original del producto (en inglés)",
       "Recursos relacionados",
       "Sitio web de Zion Tech Group"
-    ]
+    ],
+    "discoveryLink": "Iniciar Discovery de IA y TI gratuito y en línea",
+    "discoveryNote": "Planifica un flujo independiente de revisión de evidencias. Este ejemplo no envía datos, no aprueba ningún despliegue ni ejecuta despliegues o reversiones."
   },
   "fr": {
     "language": "Français",
@@ -85,7 +91,9 @@
       "Présentation d’origine du produit (en anglais)",
       "Ressources associées",
       "Site de Zion Tech Group"
-    ]
+    ],
+    "discoveryLink": "Démarrer le Discovery IA et informatique gratuit en ligne",
+    "discoveryNote": "Planifiez un processus distinct de vérification des preuves. Cet exemple ne transmet aucune donnée, n’approuve aucun déploiement et n’exécute aucun déploiement ni retour en arrière."
   },
   "de": {
     "language": "Deutsch",
@@ -107,6 +115,8 @@
       "Ursprüngliche Produktübersicht (auf Englisch)",
       "Verwandte Ressourcen",
       "Website der Zion Tech Group"
-    ]
+    ],
+    "discoveryLink": "Kostenlosen Online-Discovery für KI und IT starten",
+    "discoveryNote": "Planen Sie einen separaten Ablauf zur Nachweisprüfung. Dieses Beispiel überträgt keine Daten, gibt keine Einführung frei und führt weder eine Einführung noch eine Rücknahme durch."
   }
 }
